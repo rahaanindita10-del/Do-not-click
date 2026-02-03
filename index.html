@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Do Not Click</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+margin: 0;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+background: #111;
+font-family: Arial, sans-serif;
+color: white;
+text-align: center;
+}
+.card {
+background: #1e1e1e;
+padding: 30px;
+border-radius: 15px;
+width: 90%;
+max-width: 350px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+button {
+margin-top: 20px;
+padding: 12px 25px;
+font-size: 16px;
+border: none;
+border-radius: 25px;
+cursor: pointer;
+background: #ff4d6d;
+color: white;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h2 id="message">Do NOT click this button.</h2>
+<button onclick="handleClick()">Click</button>
+</div>
+<script>
+let clicks = 0;
+const messages = [
+"Seriously. Don’t.",
+"Why did you click it?",
+"This was very clear.",
+"Are you testing me?",
+"I am losing respect for you.",
+"This button has ONE job.",
+"Please stop.",
+"I’m tired.",
+"This is on you now.",
+"Okay wow. No self-control.",
+"I give up. Congratulations."
+];
+function handleClick() {
+clicks++;
+if (clicks < messages.length) {
+document.getElementById("message").innerText = messages[clicks];
+} else {
+document.body.innerHTML = `
+<div style="
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:black;
+color:white;
+font-size:24px;
+padding:20px;
+text-align:center;
+">
+You clicked a useless button this many times.<br>
+Reflect on your life choices.
+</div>`;
+}
+}
+</script>
+</body>
+</html>
